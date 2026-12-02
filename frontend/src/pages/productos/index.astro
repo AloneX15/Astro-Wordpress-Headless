@@ -1,0 +1,94 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getProducts, getCategories, type Product, type Category } from '../../lib/woo';
+
+const cat = Astro.url.searchParams.get('cat') ?? '';
+const q = (Astro.url.searchParams.get('q') ?? '').trim();
+
+let products: Product[] = [];
+let categories: Category[] = [];
+let error = false;
+try {
+  [products, categories] = await Promise.all([getProducts({ category: cat || undefined, search: q || undefined }), getCategories()]);
+} catch (e) {
+  console.error(e);
+  error = true;
+}
+const current = categories.find((c) => c.slug === cat);
+const href = (slug: string) => {
+  const p = new URLSearchParams();
+  if (slug) p.set('cat', slug);
+  if (q) p.set('q', q);
+  const s = p.toString();
+  return s ? `/productos?${s}` : '/productos';
+};
+---
+
+<Layout title={current ? current.name : 'Productos'}>
+  <main class="container page">
+    <h1 class="section-title">{current ? current.name : 'Todos los productos'}</h1>
+    <p class="section-sub">{products.length} {products.length === 1 ? 'producto' : 'productos'}{q && <> para “{q}”</>}</p>
+
+    <form class="search" method="get" action="/productos" role="search">
+      {cat && <input type="hidden" name="cat" value={cat} />}
+      <label class="sr-only" for="q">Buscar productos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar: arroz, leche, gaseosa…" value={q} />
+      <button class="btn btn--primary" type="submit">Buscar</button>
+    </form>
+
+    <nav class="chips" aria-label="Categorías">
+      <a class:list={['chip', { 'is-active': !cat }]} href={href('')}>Todas</a>
+      {categories.map((c) => <a class:list={['chip', { 'is-active': c.slug === cat }]} href={href(c.slug)}>{c.name}</a>)}
+    </nav>
+
+    {error && <p class="empty">No pudimos cargar los productos. Inténtalo de nuevo en unos minutos.</p>}
+    {
+      !error && products.length === 0 && (
+        <p class="empty">
+          No encontramos productos. <a href="/productos">Ver todo el catálogo</a>
+        </p>
+      )
+    }
+    <div class="grid">{products.map((p) => <ProductCard product={p} />)}</div>
+  </main>
+</Layout>
+
+<style>
+  .page {
+    padding-top: 32px;
+  }
+  .search {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .search input {
+    flex: 1;
+    min-width: 0;
+    font: 400 1rem var(--font-body);
+    padding: 12px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+  }
+  .search input:focus {
+    outline: none;
+    border-color: var(--green);
+  }
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    scrollbar-width: none;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+</style>

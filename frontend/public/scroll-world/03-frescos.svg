@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbf6ec"/><stop offset=".5" stop-color="#eef2ee"/><stop offset="1" stop-color="#e3ecef"/>
+    </linearGradient>
+    <linearGradient id="cold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f4f8"/><stop offset="1" stop-color="#cfe4ec"/>
+    </linearGradient>
+    <g id="milk">
+      <rect width="58" height="76" rx="6" fill="#dfe6e8"/><rect y="10" width="58" height="56" fill="#3b7dd8"/>
+      <ellipse cx="29" cy="38" rx="20" ry="14" fill="#fdfaf2"/><text x="29" y="43" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="11" fill="#c8442f">LECHE</text>
+    </g>
+    <g id="soda">
+      <path d="M16 0 H32 V20 Q48 34 48 60 V200 Q48 210 38 210 H10 Q0 210 0 200 V60 Q0 34 16 20Z" fill="#f2c230"/>
+      <rect x="14" y="-12" width="20" height="14" rx="3" fill="#1f6b3a"/>
+      <rect x="0" y="100" width="48" height="50" fill="#3b7dd8"/><path d="M6 125 h36" stroke="#f2c230" stroke-width="6"/>
+    </g>
+    <g id="egg"><ellipse rx="16" ry="20" fill="#e9c9a2"/><ellipse cx="-5" cy="-7" rx="5" ry="6" fill="#f6e3cb"/></g>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <!-- refrigeradora -->
+  <rect x="980" y="70" width="520" height="740" rx="22" fill="#2f3d33"/>
+  <rect x="1004" y="120" width="472" height="660" rx="10" fill="url(#cold)"/>
+  <rect x="980" y="70" width="520" height="46" rx="20" fill="#1f6b3a"/>
+  <text x="1240" y="102" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="22" letter-spacing="6" fill="#fff">BIEN HELADAS</text>
+  <g fill="#9fb4bb"><rect x="1004" y="330" width="472" height="10"/><rect x="1004" y="550" width="472" height="10"/></g>
+  <use href="#soda" x="1030" y="120"/><use href="#soda" x="1090" y="120"/><use href="#soda" x="1150" y="120"/><use href="#soda" x="1210" y="120"/><use href="#soda" x="1270" y="120"/><use href="#soda" x="1330" y="120"/><use href="#soda" x="1390" y="120"/>
+  <use href="#milk" x="1030" y="474"/><use href="#milk" x="1094" y="474"/><use href="#milk" x="1158" y="474"/><use href="#milk" x="1222" y="474"/><use href="#milk" x="1062" y="398"/><use href="#milk" x="1126" y="398"/><use href="#milk" x="1190" y="398"/>
+  <g><rect x="1300" y="470" width="150" height="80" rx="10" fill="#fdfaf2" stroke="#3b7dd8" stroke-width="4"/><text x="1375" y="518" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="20" fill="#3b7dd8">YOGURT</text></g>
+  <g><rect x="1030" y="640" width="200" height="120" rx="10" fill="#e8562f" opacity=".85"/><rect x="1250" y="640" width="200" height="120" rx="10" fill="#2e9e8f" opacity=".85"/></g>
+  <path d="M1010 130 L1110 130 L1030 400Z" fill="#fff" opacity=".22"/>
+  <rect x="1468" y="380" width="12" height="120" rx="6" fill="#c9d3d6"/>
+  <!-- mesa con pan y huevos -->
+  <rect x="560" y="640" width="400" height="24" rx="6" fill="#9a6d3e"/>
+  <rect x="580" y="664" width="20" height="146" fill="#8a5f34"/><rect x="920" y="664" width="20" height="146" fill="#8a5f34"/>
+  <g>
+    <rect x="590" y="560" width="180" height="80" rx="30" fill="#d39a55"/><rect x="590" y="580" width="180" height="60" rx="10" fill="#c98a45"/>
+    <path d="M620 570 q10 -16 20 0 M660 568 q10 -16 20 0 M700 568 q10 -16 20 0 M740 570 q8 -14 16 0" stroke="#e8b878" stroke-width="5" fill="none"/>
+    <rect x="610" y="598" width="140" height="30" rx="6" fill="#fdfaf2" opacity=".9"/><text x="680" y="620" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="18" fill="#c8442f">PAN</text>
+  </g>
+  <g>
+    <rect x="790" y="600" width="160" height="40" rx="8" fill="#b9a789"/>
+    <use href="#egg" x="812" y="596"/><use href="#egg" x="848" y="596"/><use href="#egg" x="884" y="596"/><use href="#egg" x="920" y="596"/>
+    <use href="#egg" x="830" y="572"/><use href="#egg" x="866" y="572"/><use href="#egg" x="902" y="572"/>
+  </g>
+  <rect x="0" y="810" width="1600" height="90" fill="#dfe3dc"/>
+</svg>

@@ -1,0 +1,40 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div>
+      <strong>Minimarket Don Lucho</strong>
+      <p>Av. Ejemplo 123, Lima · Lun a dom, 7:00 a 22:00</p>
+    </div>
+    <div>
+      <p>Pago contra entrega: efectivo, Yape o Plin.</p>
+      <p class="muted">© {year} Minimarket Don Lucho</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    z-index: 70;
+    background: var(--ink);
+    color: #e9efe9;
+    padding: 40px 0;
+    margin-top: 64px;
+  }
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .site-footer p {
+    margin: 6px 0 0;
+    font-size: 0.92rem;
+  }
+  .muted {
+    opacity: 0.6;
+  }
+</style>

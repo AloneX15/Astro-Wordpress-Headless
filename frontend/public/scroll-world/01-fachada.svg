@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3ead6"/><stop offset="1" stop-color="#fbf6ec"/>
+    </linearGradient>
+    <pattern id="awn" width="80" height="120" patternUnits="userSpaceOnUse">
+      <rect width="40" height="120" fill="#1f6b3a"/><rect x="40" width="40" height="120" fill="#f8f3e6"/>
+    </pattern>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9ecf0"/><stop offset="1" stop-color="#b6d3da"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1390" cy="170" r="70" fill="#f2c230" opacity=".85"/>
+  <!-- edificios vecinos -->
+  <rect x="560" y="210" width="230" height="560" fill="#e8dcc2"/>
+  <rect x="1440" y="250" width="200" height="520" fill="#e2d4b6"/>
+  <g fill="#d3c4a3"><rect x="600" y="260" width="50" height="60" rx="4"/><rect x="690" y="260" width="50" height="60" rx="4"/><rect x="600" y="360" width="50" height="60" rx="4"/><rect x="690" y="360" width="50" height="60" rx="4"/><rect x="1480" y="300" width="50" height="60" rx="4"/><rect x="1480" y="400" width="50" height="60" rx="4"/></g>
+  <!-- fachada principal -->
+  <rect x="780" y="150" width="680" height="620" fill="#f6efe0"/>
+  <rect x="780" y="150" width="680" height="34" fill="#c9772b"/>
+  <g fill="#dccfb2"><rect x="830" y="215" width="110" height="90" rx="6"/><rect x="1065" y="215" width="110" height="90" rx="6"/><rect x="1300" y="215" width="110" height="90" rx="6"/></g>
+  <g fill="#9fc3cb" opacity=".7"><rect x="840" y="225" width="90" height="70" rx="4"/><rect x="1075" y="225" width="90" height="70" rx="4"/><rect x="1310" y="225" width="90" height="70" rx="4"/></g>
+  <!-- letrero -->
+  <rect x="840" y="330" width="560" height="96" rx="18" fill="#1f6b3a"/>
+  <text x="1120" y="378" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="46" font-weight="900" fill="#f2c230">DON LUCHO</text>
+  <text x="1120" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" letter-spacing="8" fill="#fff">MINIMARKET</text>
+  <!-- toldo -->
+  <path d="M800 440 H1440 L1470 520 H770 Z" fill="url(#awn)"/>
+  <path d="M770 520 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 v-2 H770z" fill="#1f6b3a"/>
+  <!-- vitrina -->
+  <rect x="820" y="555" width="380" height="215" fill="url(#glass)" stroke="#3a4a40" stroke-width="8"/>
+  <g>
+    <rect x="840" y="640" width="340" height="8" fill="#8a6a45"/><rect x="840" y="720" width="340" height="8" fill="#8a6a45"/>
+    <rect x="852" y="590" width="34" height="50" rx="4" fill="#f2c230"/><rect x="894" y="600" width="30" height="40" rx="3" fill="#c8442f"/><rect x="932" y="584" width="26" height="56" rx="8" fill="#e0b21b"/><rect x="966" y="596" width="40" height="44" rx="4" fill="#3b7dd8"/><rect x="1014" y="590" width="34" height="50" rx="4" fill="#f2c230"/><rect x="1056" y="604" width="44" height="36" rx="4" fill="#2e9e8f"/><rect x="1108" y="588" width="28" height="52" rx="8" fill="#c8442f"/><rect x="1144" y="598" width="30" height="42" rx="3" fill="#f8f3e6" stroke="#c9772b" stroke-width="3"/>
+    <rect x="852" y="676" width="60" height="44" rx="6" fill="#ead9b8"/><rect x="920" y="670" width="44" height="50" rx="5" fill="#3b7dd8"/><rect x="972" y="680" width="70" height="40" rx="6" fill="#c9772b"/><rect x="1050" y="672" width="40" height="48" rx="5" fill="#f2c230"/><rect x="1098" y="682" width="76" height="38" rx="6" fill="#1f6b3a"/>
+  </g>
+  <path d="M830 560 L900 560 L840 680Z" fill="#fff" opacity=".25"/>
+  <!-- puerta -->
+  <rect x="1240" y="555" width="190" height="215" fill="#2f3d33"/>
+  <rect x="1256" y="572" width="158" height="198" fill="url(#glass)"/>
+  <rect x="1270" y="600" width="130" height="40" rx="8" fill="#f2c230"/>
+  <text x="1335" y="628" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="22" fill="#1d2a21">ABIERTO</text>
+  <circle cx="1400" cy="680" r="7" fill="#c9a24a"/>
+  <!-- vereda y detalles -->
+  <rect x="0" y="770" width="1600" height="130" fill="#e6dcc6"/>
+  <rect x="0" y="770" width="1600" height="10" fill="#d4c7aa"/>
+  <g>
+    <rect x="700" y="690" width="70" height="80" rx="8" fill="#c9772b"/><circle cx="715" cy="680" r="26" fill="#2e8b4e"/><circle cx="745" cy="670" r="30" fill="#1f6b3a"/><circle cx="760" cy="690" r="22" fill="#3ea25f"/>
+    <rect x="1470" y="700" width="60" height="70" rx="8" fill="#c9772b"/><circle cx="1490" cy="690" r="24" fill="#3ea25f"/><circle cx="1515" cy="678" r="26" fill="#1f6b3a"/>
+  </g>
+  <!-- cajas de fruta en la entrada -->
+  <g>
+    <rect x="1060" y="790" width="150" height="60" rx="6" fill="#a8743f"/><circle cx="1090" cy="786" r="16" fill="#e8562f"/><circle cx="1122" cy="782" r="16" fill="#f08a24"/><circle cx="1154" cy="786" r="16" fill="#e8562f"/><circle cx="1184" cy="782" r="16" fill="#f08a24"/>
+    <rect x="890" y="790" width="150" height="60" rx="6" fill="#a8743f"/><circle cx="918" cy="784" r="15" fill="#8cc63f"/><circle cx="948" cy="780" r="15" fill="#a5d15a"/><circle cx="978" cy="784" r="15" fill="#8cc63f"/><circle cx="1008" cy="780" r="15" fill="#a5d15a"/>
+  </g>
+</svg>

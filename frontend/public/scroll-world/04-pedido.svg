@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbf6ec"/><stop offset=".5" stop-color="#f8eccd"/><stop offset="1" stop-color="#f5e2b0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1180" cy="400" r="330" fill="#f2c230" opacity=".25"/>
+  <!-- calle -->
+  <rect x="0" y="740" width="1600" height="160" fill="#d9cbb0"/>
+  <g fill="#fbf6ec"><rect x="640" y="810" width="120" height="12" rx="6"/><rect x="860" y="810" width="120" height="12" rx="6"/><rect x="1080" y="810" width="120" height="12" rx="6"/><rect x="1300" y="810" width="120" height="12" rx="6"/><rect x="1520" y="810" width="120" height="12" rx="6"/></g>
+  <!-- moto de delivery -->
+  <g transform="translate(860 470)">
+    <circle cx="60" cy="250" r="64" fill="#2f3d33"/><circle cx="60" cy="250" r="30" fill="#c9d3d6"/>
+    <circle cx="420" cy="250" r="64" fill="#2f3d33"/><circle cx="420" cy="250" r="30" fill="#c9d3d6"/>
+    <path d="M40 200 Q90 120 220 130 L330 130 Q400 140 440 200 L420 240 H90 Z" fill="#1f6b3a"/>
+    <path d="M330 130 L380 40 H420" stroke="#2f3d33" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <rect x="400" y="20" width="60" height="14" rx="7" fill="#2f3d33"/>
+    <circle cx="430" cy="90" r="16" fill="#f2c230"/>
+    <!-- caja -->
+    <rect x="-10" y="-20" width="190" height="160" rx="16" fill="#f2c230" stroke="#1d2a21" stroke-width="5"/>
+    <path d="M85 20 l18 -18 l18 18 v40 h-36z" fill="#1f6b3a"/>
+    <text x="85" y="110" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="22" fill="#1d2a21">DON LUCHO</text>
+    <!-- repartidor -->
+    <path d="M230 130 Q230 40 290 30 Q330 40 330 120 Z" fill="#c8442f"/>
+    <circle cx="290" cy="0" r="40" fill="#8a5f34"/>
+    <path d="M248 -6 Q250 -52 292 -52 Q336 -50 334 -6 Z" fill="#1f6b3a"/>
+    <rect x="240" y="-14" width="100" height="16" rx="8" fill="#154d29"/>
+    <path d="M320 70 L390 40" stroke="#c8442f" stroke-width="22" stroke-linecap="round"/>
+  </g>
+  <!-- bolsa de compras -->
+  <g transform="translate(640 430)">
+    <path d="M40 60 Q40 0 90 0 Q140 0 140 60" stroke="#1d2a21" stroke-width="10" fill="none"/>
+    <rect x="0" y="60" width="180" height="220" rx="16" fill="#fdfaf2" stroke="#1d2a21" stroke-width="5"/>
+    <rect x="20" y="20" width="34" height="80" rx="8" fill="#f2c230"/><rect x="60" y="34" width="40" height="66" rx="6" fill="#c8442f"/><circle cx="128" cy="56" r="28" fill="#8cc63f"/>
+    <text x="90" y="190" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="56" fill="#1f6b3a">✓</text>
+  </g>
+  <!-- celular con pedido -->
+  <g transform="translate(1320 120) rotate(8)">
+    <rect width="190" height="340" rx="28" fill="#1d2a21"/>
+    <rect x="14" y="40" width="162" height="270" rx="10" fill="#fbf6ec"/>
+    <rect x="70" y="16" width="50" height="8" rx="4" fill="#3a4a40"/>
+    <rect x="30" y="60" width="130" height="18" rx="9" fill="#1f6b3a"/>
+    <g fill="#e6dcc6"><rect x="30" y="96" width="130" height="14" rx="7"/><rect x="30" y="120" width="100" height="14" rx="7"/><rect x="30" y="144" width="120" height="14" rx="7"/></g>
+    <circle cx="95" cy="225" r="42" fill="#1f6b3a"/>
+    <path d="M75 225 l14 14 l28 -30" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

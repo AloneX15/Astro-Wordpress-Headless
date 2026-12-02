@@ -1,0 +1,57 @@
+---
+import { heroConfig } from '../data/hero';
+---
+
+<div id="world" class="world" aria-label="Recorrido por el minimarket"></div>
+
+<script is:inline src="/scroll-world/scrub-engine.js"></script>
+<script is:inline define:vars={{ heroConfig }}>
+  const world = document.getElementById('world');
+  window.mountScrollWorld(world, heroConfig);
+  // Ocultar las capas fijas cuando el contenido de abajo ya cubre toda la pantalla.
+  let pending = false;
+  const check = () => {
+    pending = false;
+    const end = world.offsetTop + world.offsetHeight;
+    world.classList.toggle('is-past', window.scrollY > end);
+  };
+  window.addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(check); } }, { passive: true });
+  window.addEventListener('resize', check);
+  check();
+</script>
+
+<style is:global>
+  /* Tema del motor (las variables sin capa ganan a los valores por defecto del motor). */
+  .sw-root {
+    --sw-bg: #fbf6ec;
+    --sw-ink: #1d2a21;
+    --sw-ink-soft: #5d6b61;
+    --sw-accent: #1f6b3a;
+    --sw-font-display: 'Bricolage Grotesque', ui-rounded, 'Segoe UI', system-ui, sans-serif;
+    --sw-font-body: 'Inter', system-ui, sans-serif;
+  }
+  /* La barra de progreso va justo debajo del header del sitio. */
+  .sw-scrollbar {
+    top: var(--header-h);
+  }
+  /* El motor crea su propia barra superior: el sitio ya tiene header. */
+  .sw-topbar {
+    display: none;
+  }
+  .sw-btn--primary {
+    background: var(--green);
+    color: #fff;
+  }
+  .sw-btn--ghost {
+    color: var(--sw-ink);
+    background: color-mix(in srgb, #fff 70%, transparent);
+  }
+  /* Cuando el recorrido termina, las capas fijas se ocultan para que no
+     asomen entre el contenido y el pie de página. */
+  .sw-root.is-past > :not(.sw-track) {
+    visibility: hidden;
+  }
+  .sw-copy__title {
+    font-weight: 800;
+  }
+</style>

@@ -1,0 +1,125 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ScrollWorldHero from '../components/ScrollWorldHero.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getProducts, getCategories, type Product, type Category } from '../lib/woo';
+
+let featured: Product[] = [];
+let categories: Category[] = [];
+let error = false;
+try {
+  [featured, categories] = await Promise.all([getProducts({ featured: true, perPage: 8 }), getCategories()]);
+  if (!featured.length) featured = await getProducts({ perPage: 8 });
+} catch (e) {
+  console.error(e);
+  error = true;
+}
+---
+
+<Layout overlayHeader>
+  <ScrollWorldHero />
+
+  <main class="after-hero" id="destacados">
+    <section class="container block">
+      <h2 class="section-title">Destacados de la semana</h2>
+      <p class="section-sub">Precios actualizados por la tienda. Agrega al carrito y paga al recibir.</p>
+      {error && <p class="empty">No pudimos cargar los productos. Inténtalo de nuevo en unos minutos.</p>}
+      <div class="grid">{featured.map((p) => <ProductCard product={p} />)}</div>
+      <p class="more"><a class="btn btn--primary" href="/productos">Ver todos los productos →</a></p>
+    </section>
+
+    {
+      categories.length > 0 && (
+        <section class="container block">
+          <h2 class="section-title">Compra por categoría</h2>
+          <p class="section-sub">Encuentra rápido lo que necesitas.</p>
+          <div class="cats">
+            {categories.map((c) => (
+              <a class="cat" href={`/productos?cat=${c.slug}`}>
+                <strong>{c.name}</strong>
+                <span>{c.count} {c.count === 1 ? 'producto' : 'productos'}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="container block how">
+      <div class="how__step"><span>1</span><h3>Elige</h3><p>Agrega tus productos al carrito.</p></div>
+      <div class="how__step"><span>2</span><h3>Pide</h3><p>Deja tu nombre, teléfono y dirección, o elige recojo en tienda.</p></div>
+      <div class="how__step"><span>3</span><h3>Paga al recibir</h3><p>Efectivo, Yape o Plin. Te llamamos para confirmar.</p></div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  /* El contenido sube por encima de las capas fijas de la animación. */
+  .after-hero {
+    position: relative;
+    z-index: 70;
+    background: var(--bg);
+    padding-top: 56px;
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -20px 40px rgb(29 42 33 / 0.08);
+  }
+  .block {
+    padding-block: 24px;
+  }
+  .more {
+    text-align: center;
+    margin-top: 28px;
+  }
+  .cats {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+  .cat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .cat:hover {
+    border-color: var(--green);
+  }
+  .cat strong {
+    font: 700 1.1rem var(--font-display);
+  }
+  .cat span {
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+  }
+  .how {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .how__step {
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .how__step span {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--yellow);
+    font-weight: 800;
+  }
+  .how__step h3 {
+    margin: 12px 0 4px;
+  }
+  .how__step p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+</style>

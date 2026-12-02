@@ -1,0 +1,177 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getProduct, getProducts, type Product } from '../../lib/woo';
+import { formatPEN } from '../../lib/format';
+
+const { slug = '' } = Astro.params;
+const product = await getProduct(slug);
+if (!product) {
+  return Astro.rewrite('/404');
+}
+let related: Product[] = [];
+if (product.categories[0]) {
+  related = (await getProducts({ category: product.categories[0].slug, perPage: 5 })).filter((p) => p.id !== product.id).slice(0, 4);
+}
+---
+
+<Layout title={product.name} description={product.shortDescription}>
+  <main class="container page">
+    <nav class="crumbs" aria-label="Ruta">
+      <a href="/productos">Productos</a>
+      {product.categories[0] && <> / <a href={`/productos?cat=${product.categories[0].slug}`}>{product.categories[0].name}</a></>}
+    </nav>
+
+    <div class="detail">
+      <div class="detail__media">
+        {product.image ? <img src={product.image} alt={product.imageAlt} width="600" height="600" /> : <div class="noimg">🛒</div>}
+      </div>
+      <div class="detail__info">
+        <h1>{product.name}</h1>
+        <div class="price">
+          <strong>{formatPEN(product.price)}</strong>
+          {product.onSale && <s>{formatPEN(product.regularPrice)}</s>}
+        </div>
+        {product.shortDescription && <p class="lead">{product.shortDescription}</p>}
+
+        {
+          product.inStock ? (
+            <div class="buy">
+              <label class="qty">
+                <span>Cantidad</span>
+                <input id="qty" type="number" min="1" max={product.maxQty} value="1" inputmode="numeric" />
+              </label>
+              <button
+                class="btn btn--primary btn--lg"
+                type="button"
+                data-add-to-cart
+                data-qty-input="#qty"
+                data-id={product.id}
+                data-slug={product.slug}
+                data-name={product.name}
+                data-price={product.price}
+                data-image={product.image ?? ''}
+                data-max={product.maxQty}
+              >
+                Agregar al carrito
+              </button>
+            </div>
+          ) : (
+            <p class="out">Agotado por ahora</p>
+          )
+        }
+        <p class="note">Pago contra entrega o al recoger en tienda.</p>
+        {product.sku && <p class="sku">Código: {product.sku}</p>}
+      </div>
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="related">
+          <h2 class="section-title">También te puede interesar</h2>
+          <div class="grid">{related.map((p) => <ProductCard product={p} />)}</div>
+        </section>
+      )
+    }
+  </main>
+</Layout>
+
+<style>
+  .page {
+    padding-top: 24px;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .crumbs a {
+    color: var(--ink-soft);
+  }
+  .detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  @media (max-width: 760px) {
+    .detail {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+  .detail__media {
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 1;
+  }
+  .detail__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .noimg {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 5rem;
+  }
+  h1 {
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    margin: 0 0 12px;
+  }
+  .price strong {
+    font: 800 2rem var(--font-display);
+    color: var(--green-dark);
+  }
+  .price s {
+    margin-left: 10px;
+    color: var(--ink-soft);
+  }
+  .lead {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .buy {
+    display: flex;
+    gap: 12px;
+    align-items: end;
+    margin: 24px 0 12px;
+    flex-wrap: wrap;
+  }
+  .qty {
+    display: grid;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .qty input {
+    width: 88px;
+    font: 600 1.05rem var(--font-body);
+    padding: 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+  }
+  .btn--lg {
+    padding: 15px 26px;
+    font-size: 1rem;
+    flex: 1;
+    min-width: 200px;
+  }
+  .note,
+  .sku {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    margin: 6px 0;
+  }
+  .out {
+    color: var(--red);
+    font-weight: 600;
+  }
+  .related {
+    margin-top: 56px;
+  }
+</style>

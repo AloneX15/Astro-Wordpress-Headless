@@ -1,0 +1,360 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Tu carrito">
+  <main class="container page">
+    <h1 class="section-title">Tu carrito</h1>
+
+    <div id="cart-empty" class="empty" hidden>
+      <p>Tu carrito está vacío.</p>
+      <a class="btn btn--primary" href="/productos">Ver productos</a>
+    </div>
+
+    <div id="cart-full" class="checkout" hidden>
+      <section class="lines" aria-label="Productos en el carrito">
+        <ul id="cart-lines"></ul>
+        <div class="total">
+          <span>Total a pagar</span>
+          <strong id="cart-total">S/ 0.00</strong>
+        </div>
+        <p class="hint">El total final lo confirma la tienda con los precios vigentes.</p>
+      </section>
+
+      <form id="order-form" class="form" novalidate>
+        <h2>Tus datos</h2>
+        <label class="field">Nombre y apellido
+          <input name="nombre" autocomplete="name" required maxlength="80" />
+          <small class="err" data-err="nombre"></small>
+        </label>
+        <label class="field">Teléfono / WhatsApp
+          <input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="987 654 321" maxlength="20" />
+          <small class="err" data-err="telefono"></small>
+        </label>
+        <label class="field">Correo (opcional)
+          <input name="email" type="email" autocomplete="email" maxlength="120" />
+          <small class="err" data-err="email"></small>
+        </label>
+
+        <fieldset class="mode">
+          <legend>¿Cómo lo recibes?</legend>
+          <label><input type="radio" name="entrega" value="delivery" checked /> Delivery a domicilio</label>
+          <label><input type="radio" name="entrega" value="recojo" /> Recojo en tienda</label>
+        </fieldset>
+
+        <div id="address-fields">
+          <label class="field">Dirección
+            <input name="direccion" autocomplete="street-address" maxlength="200" placeholder="Calle, número, referencia" />
+            <small class="err" data-err="direccion"></small>
+          </label>
+          <label class="field">Distrito
+            <input name="distrito" autocomplete="address-level2" maxlength="60" placeholder="Ej. Surquillo" />
+          </label>
+        </div>
+
+        <label class="field">Notas para la tienda (opcional)
+          <textarea name="notas" rows="2" maxlength="500" placeholder="Ej. tocar el timbre, pagaré con Yape"></textarea>
+        </label>
+
+        <p class="pay">💵 <strong>Pago contra entrega</strong>: efectivo, Yape o Plin al recibir o recoger.</p>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="btn btn--primary btn--lg" type="submit" id="submit">Confirmar pedido</button>
+      </form>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import { cart, cartTotal, setQty, removeFromCart, clearCart, type CartItem } from '../stores/cart';
+  import { formatPEN } from '../lib/format';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const empty = $('cart-empty');
+  const full = $('cart-full');
+  const lines = $<HTMLUListElement>('cart-lines');
+  const total = $('cart-total');
+  const form = $<HTMLFormElement>('order-form');
+  const submit = $<HTMLButtonElement>('submit');
+  const formError = $('form-error');
+  const addressFields = $('address-fields');
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  function renderLine(i: CartItem) {
+    return `<li class="line" data-id="${i.id}">
+      ${i.image ? `<img src="${esc(i.image)}" alt="" width="64" height="64" />` : '<span class="line__noimg">🛒</span>'}
+      <div class="line__info">
+        <a href="/producto/${esc(i.slug)}">${esc(i.name)}</a>
+        <span>${formatPEN(i.price)} c/u</span>
+      </div>
+      <div class="line__qty">
+        <button type="button" data-act="dec" aria-label="Quitar uno">−</button>
+        <span aria-live="polite">${i.qty}</span>
+        <button type="button" data-act="inc" aria-label="Agregar uno">+</button>
+      </div>
+      <strong class="line__sub">${formatPEN(i.price * i.qty)}</strong>
+      <button type="button" class="line__rm" data-act="rm" aria-label="Eliminar ${esc(i.name)}">✕</button>
+    </li>`;
+  }
+
+  cart.subscribe((c) => {
+    const items = Object.values(c);
+    empty.hidden = items.length > 0;
+    full.hidden = items.length === 0;
+    lines.innerHTML = items.map(renderLine).join('');
+  });
+  cartTotal.subscribe((t) => (total.textContent = formatPEN(t)));
+
+  lines.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-act]');
+    const li = btn?.closest<HTMLLIElement>('li[data-id]');
+    if (!btn || !li) return;
+    const id = Number(li.dataset.id);
+    const item = cart.get()[id];
+    if (!item) return;
+    if (btn.dataset.act === 'inc') setQty(id, item.qty + 1);
+    if (btn.dataset.act === 'dec') setQty(id, item.qty - 1);
+    if (btn.dataset.act === 'rm') removeFromCart(id);
+  });
+
+  form.addEventListener('change', () => {
+    const mode = (form.elements.namedItem('entrega') as RadioNodeList).value;
+    addressFields.hidden = mode === 'recojo';
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    formError.textContent = '';
+    form.querySelectorAll<HTMLElement>('[data-err]').forEach((el) => (el.textContent = ''));
+
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const items = Object.values(cart.get()).map((i) => ({ productId: i.id, quantity: i.qty }));
+
+    submit.disabled = true;
+    submit.textContent = 'Enviando…';
+    try {
+      const res = await fetch('/api/pedido', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, items }),
+      });
+      const out = await res.json();
+      if (!res.ok) {
+        formError.textContent = out.error ?? 'No se pudo enviar el pedido.';
+        for (const [k, msg] of Object.entries((out.fields ?? {}) as Record<string, string>)) {
+          const el = form.querySelector<HTMLElement>(`[data-err="${k}"]`);
+          if (el) el.textContent = msg;
+        }
+        return;
+      }
+      clearCart();
+      location.href = `/pedido/${out.id}?key=${encodeURIComponent(out.key)}`;
+    } catch {
+      formError.textContent = 'Sin conexión. Revisa tu internet e inténtalo otra vez.';
+    } finally {
+      submit.disabled = false;
+      submit.textContent = 'Confirmar pedido';
+    }
+  });
+</script>
+
+<style>
+  .page {
+    padding-top: 32px;
+  }
+  .checkout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .checkout[hidden],
+  .empty[hidden],
+  #address-fields[hidden] {
+    display: none;
+  }
+  @media (max-width: 860px) {
+    .checkout {
+      grid-template-columns: 1fr;
+    }
+  }
+  .lines,
+  .form {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .lines :global(ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .lines :global(.line) {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .lines :global(.line img),
+  .lines :global(.line__noimg) {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: var(--surface-2);
+    display: grid;
+    place-items: center;
+  }
+  .lines :global(.line__info) {
+    display: grid;
+    gap: 2px;
+  }
+  .lines :global(.line__info a) {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .lines :global(.line__info span) {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .lines :global(.line__qty) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    padding: 4px;
+  }
+  .lines :global(.line__qty button) {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--surface);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .lines :global(.line__qty span) {
+    min-width: 20px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .lines :global(.line__rm) {
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 6px;
+  }
+  @media (max-width: 520px) {
+    .lines :global(.line) {
+      grid-template-columns: 52px minmax(0, 1fr) auto;
+      grid-template-areas: 'img info rm' 'img qty sub';
+    }
+    .lines :global(.line img),
+    .lines :global(.line__noimg) {
+      grid-area: img;
+      width: 52px;
+      height: 52px;
+    }
+    .lines :global(.line__info) {
+      grid-area: info;
+    }
+    .lines :global(.line__qty) {
+      grid-area: qty;
+      justify-self: start;
+    }
+    .lines :global(.line__sub) {
+      grid-area: sub;
+    }
+    .lines :global(.line__rm) {
+      grid-area: rm;
+    }
+  }
+  .total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 16px;
+  }
+  .total strong {
+    font: 800 1.6rem var(--font-display);
+    color: var(--green-dark);
+  }
+  .hint {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin: 4px 0 0;
+  }
+  .form {
+    display: grid;
+    gap: 14px;
+  }
+  .form h2 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+  .err {
+    color: var(--red);
+    font-weight: 500;
+    min-height: 0;
+  }
+  .err:empty {
+    display: none;
+  }
+  .mode {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .mode legend {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .mode label {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .mode label:has(input:checked) {
+    border-color: var(--green);
+    background: color-mix(in srgb, var(--green) 6%, var(--surface));
+  }
+  .mode input {
+    accent-color: var(--green);
+  }
+  #address-fields {
+    display: grid;
+    gap: 14px;
+  }
+  .pay {
+    margin: 0;
+    padding: 12px 14px;
+    background: color-mix(in srgb, var(--yellow) 18%, var(--surface));
+    border-radius: 12px;
+    font-size: 0.92rem;
+  }
+  .form-error {
+    color: var(--red);
+    font-weight: 600;
+    margin: 0;
+  }
+  .form-error:empty {
+    display: none;
+  }
+  .btn--lg {
+    padding: 16px;
+    font-size: 1.05rem;
+  }
+</style>
